@@ -1,0 +1,21 @@
+digraph CFG { rankdir=TB; node [shape=box, style=rounded, fontname="Helvetica", fontsize=11];
+n1 [label="1: errors = []"];
+n2 [label="2: len(pw) < 8 ?", shape=diamond];
+n3 [label="3: add 'too short' error"];
+n4 [label="4: len(pw) > 16 ?", shape=diamond];
+n5 [label="5: add 'too long' error"];
+n6 [label="6: has_digit = False\nhas_upper = False"];
+n7 [label="7: for ch in pw ?", shape=diamond];
+n8 [label="8: ch.isdigit() ?", shape=diamond];
+n9 [label="9: has_digit = True"];
+n10 [label="10: ch.isupper() ?", shape=diamond];
+n11 [label="11: has_upper = True"];
+n12 [label="12: not has_digit ?", shape=diamond];
+n13 [label="13: add 'no digit' error"];
+n14 [label="14: not has_upper ?", shape=diamond];
+n15 [label="15: add 'no uppercase' error"];
+n16 [label="16: return errors"];
+n1->n2; n2->n3 [label="T"]; n2->n4 [label="F"]; n3->n6; n4->n5 [label="T"]; n4->n6 [label="F"]; n5->n6;
+n6->n7; n7->n8 [label="next char"]; n7->n12 [label="done"]; n8->n9 [label="T"]; n8->n10 [label="F"]; n9->n7;
+n10->n11 [label="T"]; n10->n7 [label="F"]; n11->n7; n12->n13 [label="T"]; n12->n14 [label="F"]; n13->n14;
+n14->n15 [label="T"]; n14->n16 [label="F"]; n15->n16; }

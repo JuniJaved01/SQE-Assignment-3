@@ -1,0 +1,236 @@
+[
+ {
+  "id": "TC01",
+  "technique": "EP",
+  "feature": "Registration",
+  "data": "user=alice01, pw=Passw0rdX, email=a@b.com (valid partition)",
+  "expected": "HTTP 201",
+  "actual": "HTTP 201",
+  "status": "Pass"
+ },
+ {
+  "id": "TC02",
+  "technique": "EP",
+  "feature": "Registration",
+  "data": "user=ali@ce! (invalid chars partition)",
+  "expected": "HTTP 400",
+  "actual": "HTTP 400",
+  "status": "Pass"
+ },
+ {
+  "id": "TC03",
+  "technique": "BVA",
+  "feature": "Registration",
+  "data": "username length 3 (min-1): abc",
+  "expected": "HTTP 400",
+  "actual": "HTTP 400",
+  "status": "Pass"
+ },
+ {
+  "id": "TC04",
+  "technique": "BVA",
+  "feature": "Registration",
+  "data": "username length 4 (min): abcd",
+  "expected": "HTTP 201",
+  "actual": "HTTP 201",
+  "status": "Pass"
+ },
+ {
+  "id": "TC05",
+  "technique": "BVA",
+  "feature": "Registration",
+  "data": "username length 12 (max): abcdefghijkl",
+  "expected": "HTTP 201",
+  "actual": "HTTP 201",
+  "status": "Pass"
+ },
+ {
+  "id": "TC06",
+  "technique": "BVA",
+  "feature": "Registration",
+  "data": "username length 13 (max+1): abcdefghijklm",
+  "expected": "HTTP 400",
+  "actual": "HTTP 400",
+  "status": "Pass"
+ },
+ {
+  "id": "TC07",
+  "technique": "BVA",
+  "feature": "Registration",
+  "data": "password length 7 (min-1): Passw0r",
+  "expected": "HTTP 400",
+  "actual": "HTTP 400",
+  "status": "Pass"
+ },
+ {
+  "id": "TC08",
+  "technique": "BVA",
+  "feature": "Registration",
+  "data": "password length 8 (min): Passw0rd",
+  "expected": "HTTP 201",
+  "actual": "HTTP 201",
+  "status": "Pass"
+ },
+ {
+  "id": "TC09",
+  "technique": "BVA",
+  "feature": "Registration",
+  "data": "password length 16 (max): Passw0rdPassw0rd",
+  "expected": "HTTP 201",
+  "actual": "HTTP 201",
+  "status": "Pass"
+ },
+ {
+  "id": "TC10",
+  "technique": "BVA",
+  "feature": "Registration",
+  "data": "password length 17 (max+1): Passw0rdPassw0rdX",
+  "expected": "HTTP 400",
+  "actual": "HTTP 400",
+  "status": "Pass"
+ },
+ {
+  "id": "TC11",
+  "technique": "Decision Table",
+  "feature": "Login",
+  "data": "R1: user exists, password correct, not locked",
+  "expected": "HTTP 200",
+  "actual": "HTTP 200",
+  "status": "Pass"
+ },
+ {
+  "id": "TC12",
+  "technique": "Decision Table",
+  "feature": "Login",
+  "data": "R2: user exists, password wrong, not locked",
+  "expected": "HTTP 401",
+  "actual": "HTTP 401",
+  "status": "Pass"
+ },
+ {
+  "id": "TC13",
+  "technique": "Decision Table",
+  "feature": "Login",
+  "data": "R3: user does not exist",
+  "expected": "HTTP 401",
+  "actual": "HTTP 401",
+  "status": "Pass"
+ },
+ {
+  "id": "TC14",
+  "technique": "Decision Table",
+  "feature": "Login",
+  "data": "R4: account locked, correct password supplied",
+  "expected": "HTTP 423",
+  "actual": "HTTP 423",
+  "status": "Pass"
+ },
+ {
+  "id": "TC15",
+  "technique": "State Transition",
+  "feature": "Account lockout",
+  "data": "3 wrong passwords then correct password",
+  "expected": "401,401,401,423",
+  "actual": "401,401,401,423",
+  "status": "Pass"
+ },
+ {
+  "id": "TC16",
+  "technique": "State Transition",
+  "feature": "Account lockout",
+  "data": "wrong,wrong,correct,wrong,correct",
+  "expected": "401,401,200,401,200",
+  "actual": "401,401,200,401,200",
+  "status": "Pass"
+ },
+ {
+  "id": "TC17",
+  "technique": "State Transition",
+  "feature": "Task status",
+  "data": "PUT status todo -> done",
+  "expected": "HTTP 409",
+  "actual": "HTTP 409",
+  "status": "Pass"
+ },
+ {
+  "id": "TC18",
+  "technique": "State Transition",
+  "feature": "Task status",
+  "data": "todo->inprogress, inprogress->done, done->todo",
+  "expected": "200,200,409",
+  "actual": "200,200,409",
+  "status": "Pass"
+ },
+ {
+  "id": "TC19",
+  "technique": "Scenario",
+  "feature": "End-to-end journey",
+  "data": "register > login > create > start > done > delete > list",
+  "expected": "201,200,201,200,200,200 and empty list",
+  "actual": "201,200,201,200,200,200 and list length 0",
+  "status": "Pass"
+ },
+ {
+  "id": "TC20",
+  "technique": "Scenario",
+  "feature": "Data isolation",
+  "data": "Bob GETs Alice's task id",
+  "expected": "HTTP 404",
+  "actual": "HTTP 404",
+  "status": "Pass"
+ },
+ {
+  "id": "TC21",
+  "technique": "Error Guessing",
+  "feature": "Task creation",
+  "data": "title = 5 spaces",
+  "expected": "HTTP 400",
+  "actual": "HTTP 400",
+  "status": "Pass"
+ },
+ {
+  "id": "TC22",
+  "technique": "Error Guessing",
+  "feature": "Login",
+  "data": "username = ' OR '1'='1, password = x",
+  "expected": "HTTP 401",
+  "actual": "HTTP 401",
+  "status": "Pass"
+ },
+ {
+  "id": "TC23",
+  "technique": "Error Guessing",
+  "feature": "Task page",
+  "data": "title = <script>alert(1)</script>",
+  "expected": "Script tag shown as text (escaped)",
+  "actual": "escaped",
+  "status": "Pass"
+ },
+ {
+  "id": "TC24",
+  "technique": "Error Guessing",
+  "feature": "Registration",
+  "data": "register Alice01 after alice01 exists",
+  "expected": "HTTP 409",
+  "actual": "HTTP 201",
+  "status": "Fail"
+ },
+ {
+  "id": "TC25",
+  "technique": "Error Guessing",
+  "feature": "Task creation",
+  "data": "JSON {\"title\": 12345}",
+  "expected": "HTTP 400",
+  "actual": "HTTP 500",
+  "status": "Fail"
+ },
+ {
+  "id": "TC26",
+  "technique": "Error Guessing",
+  "feature": "Registration",
+  "data": "password = Passwor\u00b2 (no real digit, superscript two)",
+  "expected": "HTTP 400",
+  "actual": "HTTP 201",
+  "status": "Fail"
+ }
+]
