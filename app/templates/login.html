@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h2>Login</h2>
+{% if registered %}<p id="success" style="color:green">Registered successfully, please log in</p>{% endif %}
+{% if error %}<p id="error" style="color:red">{{ error }}</p>{% endif %}
+<form method="post" action="/login">
+ <input id="username" name="username" placeholder="username">
+ <input id="password" name="password" type="password" placeholder="password">
+ <button id="submit" type="submit">Login</button>
+</form>
+<a id="register-link" href="/register">Register</a>
+{% endblock %}

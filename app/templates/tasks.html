@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block body %}
+<h2>My Tasks</h2> <a id="logout" href="/logout">Logout</a>
+{% if error %}<p id="error" style="color:red">{{ error }}</p>{% endif %}
+<form method="post" action="/tasks">
+ <input id="title" name="title" placeholder="task title">
+ <select id="priority" name="priority"><option>low</option><option>medium</option><option>high</option></select>
+ <button id="add" type="submit">Add</button>
+</form>
+<ul id="task-list">
+{% for t in tasks %}
+ <li class="task"><span class="title">{{ t.title }}</span> [{{ t.priority }}] ({{ t.status }})
+  <form method="post" action="/tasks/{{ t.id }}/delete" style="display:inline"><button class="delete">Delete</button></form></li>
+{% endfor %}
+</ul>
+{% endblock %}
