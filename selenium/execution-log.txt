@@ -1,0 +1,15 @@
+[2026-11-28T11:48:09.027Z] START SEL-01 (TC01 positive registration)
+[2026-11-28T11:48:09.535Z]   verified success banner: "Registered successfully, please log in"
+[2026-11-28T11:48:09.579Z] PASS  SEL-01 (TC01 positive registration)
+[2026-11-28T11:48:09.579Z] START SEL-02 (TC03 negative registration, username too short)
+[2026-11-28T11:48:09.848Z]   verified error message: "Username must be 4-12 letters or digits"
+[2026-11-28T11:48:09.850Z]   verified stays on register page: "http://127.0.0.1:5000/register"
+[2026-11-28T11:48:09.894Z] PASS  SEL-02 (TC03 negative registration, username too short)
+[2026-11-28T11:48:09.894Z] START SEL-03 (TC12 negative login, wrong password)
+[2026-11-28T11:48:10.176Z]   verified error message: "Invalid credentials"
+[2026-11-28T11:48:10.208Z] PASS  SEL-03 (TC12 negative login, wrong password)
+[2026-11-28T11:48:10.209Z] START SEL-04 (TC19 scenario: login, add task, delete task)
+[2026-11-28T11:48:10.568Z]   verified task shown in list: "Selenium task"
+[2026-11-28T11:48:10.625Z]   verified number of tasks after delete: "0"
+[2026-11-28T11:48:10.655Z] PASS  SEL-04 (TC19 scenario: login, add task, delete task)
+[2026-11-28T11:48:10.655Z] SUMMARY passed=4 failed=0
